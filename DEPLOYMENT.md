@@ -29,9 +29,9 @@ and release that key.
 4. In shortcut properties, append `--run` after the quoted executable path in
    **Target**, and set **Start in** to its containing folder.
 
-No command in this project changes startup settings automatically. Remove your
-shortcut to disable sign-in startup; exit the running remapper separately.
-To update, stop it, replace the executable with a new build, then start it again.
+Remove your shortcut to disable sign-in startup, and exit the running remapper
+separately. To update, stop it, replace the executable with a new build, then
+start it again.
 
 ## Headless diagnostics
 
@@ -57,6 +57,5 @@ These are manual Windows desktop tools, **not** part of `cargo test`:
   stop that remapper, and successful completion leaves it active. Read the source's
   build/run instructions before choosing to use it.
 
-Run interactive diagnostics only in a clear desktop session where you can keep
-their capture window foreground. Their results concern controlled Windows input
-delivery, not physical-device feel or game behavior.
+Run interactive diagnostics in an unobstructed desktop session and keep their
+capture window focused.

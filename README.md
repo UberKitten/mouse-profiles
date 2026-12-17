@@ -54,20 +54,13 @@ All other applications use the desktop profile.
 Standalone mappings require no Ctrl, Shift, Alt or Windows modifier. Game chords
 accept held modifiers; rapid taps/clicks preserve them.
 
-During side scrolling, three net wheel events in the scrolling direction increase
-speed; three opposing events decrease it. The initial gaps are 60, 30 and 15 ms
-per notch, followed by two, four and successively doubled notches every 15 ms.
-The latest side press selects direction. Speed and partial adjustment are retained
-for idle intervals shorter than 3000 ms. There is no configured speed cap;
-extreme acceleration can produce app-visible wheel deltas that differ from the
-requested counts.
-
-Desktop side scrolling stops on release or foreground-window change. Started
-game actions can continue across application changes: release their participating
-controls before switching windows. New actions pause earlier ones, which resume
-their pending phase. Deposit and axe finish a started cycle after source release.
-An input failure abandons the action without compensating R/Ctrl releases;
-physically tap and release an affected key if its logical state is stuck.
+While holding F13/F14 to scroll, three wheel notches in the scroll direction
+step up speed (60 → 30 → 15 ms/notch, then 2×, 4×, … notches every 15 ms) and
+three opposing notches step it down; speed is remembered across idle gaps under
+3 seconds. Desktop scrolling stops on release or window switch. Game actions
+can carry across window changes, so release controls before switching windows
+(deposit and axe finish their current cycle on release; see
+[DEPLOYMENT.md](DEPLOYMENT.md) if an input error leaves a key held).
 
 ## Customize
 
@@ -94,10 +87,8 @@ cargo clippy --locked --all-targets -- -D warnings
 .\target\release\mouse-profiles.exe --native-info
 ```
 
-These commands install no global input hooks and inject no input. They cover the
-engine, native adapter helpers and CLI, but do not establish physical mouse feel
-or in-game effects. Interactive input-injection diagnostics are separate and
-described in [DEPLOYMENT.md](DEPLOYMENT.md).
+These commands run without installing global input hooks or injecting input. For
+interactive desktop diagnostics, see [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## License
 
